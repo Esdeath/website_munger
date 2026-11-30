@@ -8,6 +8,7 @@ import { OG_IMAGE_URL, buildOrganizationSchema, buildWebsiteSchema, canonicalUrl
 import ThemePicker from "../components/ThemePicker.astro";
 import FontSizePicker from "../components/FontSizePicker.astro";
 import WeChatCta from "../components/WeChatCta.astro";
+import JoinModal from "../components/JoinModal.astro";
 import {
   ARTICLE_FONT_SIZE_DEFAULT,
   ARTICLE_FONT_SIZE_LEVELS,
@@ -240,7 +241,7 @@ const otherGroupOpen = otherNavigation.some((item) => item.active);
             </section>
           ))}
         </nav>
-        <a class="book-offer-link" href="/book/">
+        <a class="book-offer-link" href="/book/?src=sidebar" data-entry="sidebar">
           <span class="book-offer-kicker">价投书房 · ¥199/年</span>
           <span class="book-offer-text">四套知识库 · 20 本电子书 →</span>
         </a>
@@ -252,6 +253,7 @@ const otherGroupOpen = otherNavigation.some((item) => item.active);
       </main>
     </div>
     {!isBookPage && <WeChatCta />}
+    <JoinModal qrSrc="/images/zsxq-qr.png" />
     <script>
       import { setupSidebarScrollPersistence } from "../lib/sidebar-scroll";
 
