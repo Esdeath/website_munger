@@ -773,6 +773,7 @@ function renderHtml(book) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="${escapeHtml(SUBTITLE)}">
   <meta name="generator" content="website_munger QA book builder">
+  <link rel="canonical" href="https://munger.ayaseeri.com/books/munger-qa/reader.html">
   <title>${TITLE}</title>
   <style>
     :root{--paper:#f2f5f3;--sheet:#fff;--ink:#17201d;--muted:#61706a;--green:#174c3d;--green-dark:#0d2d25;--red:#a63b32;--rule:#cbd5d0;--sans:"Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Songti SC","STSong","SimSun",serif;color-scheme:light}

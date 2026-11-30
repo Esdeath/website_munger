@@ -417,7 +417,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     `- 站点地图: ${absoluteUrl("/sitemap.xml")}`,
     "",
     "## 同一编者的其他资料库",
-    "- 段永平原典: https://www.ayaseeri.com/",
+    "- 大道总纲: https://www.ayaseeri.com/",
     "- 巴菲特知识库: https://buffett.ayaseeri.com/",
     "- 帕伯莱知识库: https://pabrai.ayaseeri.com/",
     "- 伯克希尔信札: https://berkshireletters.ayaseeri.com/",

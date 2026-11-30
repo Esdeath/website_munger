@@ -9,6 +9,7 @@ import {
   SITE_TITLE,
   SITE_URL
 } from "../content/site";
+import { SITE_FAQ } from "../content/site-faq";
 import { canonicalUrl } from "../lib/seo";
 
 const editor = {
@@ -20,21 +21,38 @@ const editor = {
   sameAs: SITE_AUTHOR_PROFILES
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "AboutPage",
-  name: "关于本站",
-  url: canonicalUrl("/about/"),
-  inLanguage: "zh-CN",
-  mainEntity: {
-    "@type": "Organization",
-    "@id": `${SITE_URL}#publisher`,
-    name: SITE_TITLE,
-    url: SITE_URL,
-    description: SITE_DESCRIPTION,
-    founder: editor
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "关于本站",
+    url: canonicalUrl("/about/"),
+    inLanguage: "zh-CN",
+    mainEntity: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}#publisher`,
+      name: SITE_TITLE,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      founder: editor
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": canonicalUrl("/about/") + "#faq",
+    url: canonicalUrl("/about/"),
+    inLanguage: "zh-CN",
+    mainEntity: SITE_FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a
+      }
+    }))
   }
-};
+];
 ---
 
 <BaseLayout
@@ -67,7 +85,7 @@ const structuredData = {
     </p>
     <p>
       同一编者还整理了另外几个资料库：
-      <a href="https://www.ayaseeri.com/">段永平原典</a>、
+      <a href="https://www.ayaseeri.com/">大道总纲</a>、
       <a href="https://buffett.ayaseeri.com/">巴菲特知识库</a>、
       <a href="https://pabrai.ayaseeri.com/">帕伯莱知识库</a>、
       <a href="https://berkshireletters.ayaseeri.com/">伯克希尔信札</a>、
@@ -116,6 +134,16 @@ const structuredData = {
       不构成投资建议，也不代表芒格家族或相关公司的官方立场。权利人如认为内容使用不当，请通过上述渠道联系，
       本站会及时处理。
     </p>
+
+    <section class="about-faq">
+      <h2>常见问题</h2>
+      {SITE_FAQ.map((item) => (
+        <div class="faq-item">
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))}
+    </section>
   </article>
 </BaseLayout>
 
@@ -146,5 +174,27 @@ const structuredData = {
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
     font-size: 0.9em;
+  }
+  .about-faq {
+    margin-top: 2.6rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--accent, var(--orange));
+  }
+  .faq-item {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .faq-item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .faq-item p {
+    margin: 0;
+    color: var(--text-muted, var(--muted));
   }
 </style>
