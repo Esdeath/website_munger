@@ -564,10 +564,39 @@ input:focus-visible {
 }
 .wechat-card:hover { border-color: var(--orange); box-shadow: var(--shadow); }
 
+.wechat-card-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.wechat-qr-item {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  color: inherit;
+}
+.wechat-qr-item:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.wechat-qr-tag {
+  color: var(--muted);
+  font: 700 11px / 1.4 var(--sans);
+  letter-spacing: 0.02em;
+}
+.wechat-qr-tag.is-free { color: var(--orange); }
+.wechat-card-note {
+  margin: 0;
+  color: var(--muted);
+  font: 400 11.5px / 1.6 var(--sans);
+}
 .wechat-card-link {
   display: flex;
+  flex: 1 1 150px;
   align-items: center;
   gap: 18px;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
 }
@@ -588,9 +617,9 @@ input:focus-visible {
 }
 
 .wechat-card .wechat-qr {
-  flex: 0 0 128px;
-  width: 128px;
-  height: 128px;
+  flex: 0 0 auto;
+  width: 104px;
+  height: 104px;
   padding: 4px;
   background: #fff;
   border-radius: 6px;
