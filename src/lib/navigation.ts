@@ -99,7 +99,7 @@ export function buildArchiveCards(topics: TopicDefinition[], articles: Knowledge
 }
 
 const OTHER_NAV_ITEMS = [
-  { label: "公司深读", href: "/companies/", includeDescendants: false },
+  { label: "公司问答录", href: "/companies/", includeDescendants: false },
   { label: "思维格栅", href: "/thinking-grids/", includeDescendants: true },
   { label: "不可为清单", href: "/stop-doing/", includeDescendants: false },
   { label: "探索智慧", href: "/sources/seeking-wisdom-中文版/", includeDescendants: false },

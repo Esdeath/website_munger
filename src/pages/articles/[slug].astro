@@ -35,7 +35,9 @@ const structuredData = [
   }),
   buildBreadcrumbSchema([
     { name: "首页", pathname: "/" },
-    { name: "解释文章", pathname: "/articles/" },
+    article.type === "qanda-chapter"
+      ? { name: "公司问答录", pathname: "/companies/" }
+      : { name: "解释文章", pathname: "/articles/" },
     { name: article.title, pathname: `/articles/${article.slug}/` }
   ])
 ];
@@ -50,7 +52,7 @@ const structuredData = [
 >
   <Fragment slot="header">
     <h1>{article.title}</h1>
-    <p>{article.category}</p>
+    <p>{article.category}{article.type === "qanda-chapter" && " · 问答摘录"}</p>
     <p class="reader-intro">{article.excerpt}</p>
   </Fragment>
 
@@ -63,19 +65,13 @@ const structuredData = [
   <Fragment slot="aside">
     <section class="info-panel">
       <h2>文章信息</h2>
-      <p>{article.category} · {article.quoteCount} 处引用</p>
+      <p>{article.category} · {article.quoteCount} 条问答/摘录</p>
       <p>{article.sources.length} 个原文来源</p>
+      {article.type === "qanda-chapter" && <p>体例：问答摘录</p>}
       {article.industry && (
-        <p>行业：<a href={`/companies/#${article.industry}`}>{companyIndustryTitle(article.industry)}</a></p>
+        <p>行业：<a href="/companies/">{companyIndustryTitle(article.industry)}</a></p>
       )}
     </section>
-
-    {article.verdict && (
-      <section class="info-panel">
-        <h2>一句话判断</h2>
-        <p>{article.verdict}</p>
-      </section>
-    )}
 
     <section class="info-panel">
       <h2>本篇目录（{article.headings.length}）</h2>

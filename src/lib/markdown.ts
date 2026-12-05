@@ -10,9 +10,13 @@ export interface ArticleFrontMatter {
   keyword?: string;
   aliases?: string[];
   category?: string;
+  type?: string;
+  volume?: string;
+  volumeOrder?: number;
+  chapterOrder?: number;
   order?: number;
   industry?: string;
-  verdict?: string;
+  description?: string;
   quote_count?: number;
   source_kind?: string;
   sources?: string[];

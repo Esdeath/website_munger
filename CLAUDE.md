@@ -101,11 +101,13 @@ The established workflow generates essays as parallel writer agents (one per key
 
 `src/styles/ink.css` is a **copy** of `website_duan/app/assets/css/ink.css` — the font stacks (`--reading` = LXGW WenKai for article bodies, `--sans` for UI, `--serif` for heroes), reading sizes, measure and sidebar widths shared by all three ayaseeri.com sites. Edit it in website_duan and run `website_duan/scripts/sync-ink.sh`; don't edit the copy here. Colors stay in `global.css`. The WenKai file `public/fonts/lxgw-wenkai-tc-subset.woff2` is subset to this site's characters — regenerate with `uv run --with fonttools --with brotli scripts/build-font-subset.py` (source TTF goes in the gitignored `.fontsrc/`) after adding content with new characters.
 
-## 公司深读栏目
+## 公司问答录栏目
 
-`articles/` 里有两个面向公司的分类，都由 `/companies/` 总表页聚合：
+`articles/` 里有两个面向公司的分类，都由 `/companies/` 目录页聚合：
 
-- `category: 重点公司深读`：一家公司一篇，按年代综合芒格在股东会、股东信、演讲和访谈里的评价。frontmatter 另有 `industry`（必须是 `src/content/site.ts` 里 `COMPANY_INDUSTRIES` 的 slug）、`order`、`verdict`（总表用的一句话判断）。
-- `category: 行业与公司对照`：一个行业一篇，第二节放公司对照表，再用逐字引文解释。同样需要 `industry` 和 `verdict`。
+- `category: 重点公司深读`：一家公司一章，按主题整理芒格的问答与原文段落，保留提问、年份和出处。frontmatter 使用 `type: qanda-chapter`、`volume`、`volumeOrder`、`chapterOrder`、`industry`、`order`、`description`。
+- `category: 行业与公司对照`：一个行业一章，按「行业共性→各公司」分节，同样以问答/原文摘录为主，不使用对照表或分析长文。
 
-`src/lib/companies.ts` 负责按行业分组、配对行业文章；`tests/companies.test.ts` 校验每篇都有合法 `industry`、`verdict` 和至少 4 个可解析来源。公司篇/行业篇用 `python3 tools/check_company_article.py "articles/<file>.md"` 额外核对引文是否真的在标注的那一篇原文里（`check_article.py` 只查整站语料，不查具体来源）。
+正文格式：`## 第N节 ...` 分节；`**问：** ...` + `**芒格：** ...（《原文标题》）`；没有提问时只写 `**芒格：** ...（《原文标题》）`。每章至少 10 条、4 个来源、3 个小节，禁止 `跨学科透镜`、`给今天的你`、`反过来想` 等文章式小节。
+
+`src/lib/companies.ts` 生成两卷目录，`src/lib/qanda.ts` 解析和校验问答章节；`tests/qanda.test.ts` 逐条核对引文和提问是否在标注的原文里。写手自查可跑 `python3 tools/check_qanda_article.py "articles/<file>.md"`。

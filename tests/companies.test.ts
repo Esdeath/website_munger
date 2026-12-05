@@ -1,61 +1,46 @@
 import { describe, expect, it } from "vitest";
 import { COMPANY_INDUSTRIES } from "../src/content/site";
 import {
-  buildCompanyGroups,
+  buildCompanyVolumes,
+  chapterSections,
   companyArticles,
   companyIndustryTitle,
   companyName,
-  industryArticles
+  industryArticles,
+  isQandaChapter
 } from "../src/lib/companies";
 import { loadSiteCorpus } from "../src/lib/corpus";
-import { sourcesForArticle } from "../src/lib/relations";
 
 const corpus = loadSiteCorpus();
 
-describe("company deep reads", () => {
-  it("fills every deep read with a known industry and a verdict", () => {
-    const articles = companyArticles(corpus.articles);
+describe("company Q&A volumes", () => {
+  it("builds the two volumes with 18 company chapters and 6 industry chapters", () => {
+    const volumes = buildCompanyVolumes(corpus.articles);
 
-    expect(articles.length).toBeGreaterThanOrEqual(10);
-    for (const article of articles) {
-      expect(COMPANY_INDUSTRIES.some((industry) => industry.slug === article.industry)).toBe(true);
-      expect(article.verdict?.trim()).toBeTruthy();
-    }
-  });
-
-  it("resolves at least four source labels on every deep read", () => {
-    for (const article of companyArticles(corpus.articles)) {
-      expect(sourcesForArticle(article, corpus.sources).length, article.title).toBeGreaterThanOrEqual(4);
-    }
-  });
-
-  it("pairs each industry article with a known industry", () => {
-    const articles = industryArticles(corpus.articles);
-
-    expect(articles.length).toBeGreaterThanOrEqual(3);
-    for (const article of articles) {
-      expect(COMPANY_INDUSTRIES.some((industry) => industry.slug === article.industry)).toBe(true);
-    }
-  });
-
-  it("builds groups in site order and keeps the industry article beside its companies", () => {
-    const groups = buildCompanyGroups(corpus.articles);
-
-    expect(groups.map((group) => group.industry.slug)).toEqual([
-      "consumer-brands",
-      "retail-services",
-      "finance-insurance",
-      "tech-internet",
-      "industrial-auto-aviation",
-      "media-newspapers",
-      "berkshire-system"
+    expect(volumes.map((volume) => volume.title)).toEqual([
+      "第五卷 重点公司深读",
+      "第六卷 行业与公司对照"
     ]);
+    expect(volumes.map((volume) => volume.chapters.length)).toEqual([18, 6]);
+    expect(volumes[0].chapters.every(isQandaChapter)).toBe(true);
+    expect(volumes[1].chapters.every(isQandaChapter)).toBe(true);
+  });
 
-    const tech = groups.find((group) => group.industry.slug === "tech-internet");
-    expect(tech?.companies.map((article) => article.keyword)).toEqual(
-      expect.arrayContaining(["苹果", "微软", "柯达"])
+  it("orders company chapters by chapterOrder", () => {
+    const companyChapters = companyArticles(corpus.articles);
+    expect(companyChapters.map((article) => article.chapterOrder)).toEqual(
+      Array.from({ length: 18 }, (_, index) => index + 1)
     );
-    expect(tech?.industryArticle?.keyword).toBe("科技与互联网");
+    expect(industryArticles(corpus.articles).map((article) => article.chapterOrder)).toEqual([
+      1, 2, 3, 4, 5, 6
+    ]);
+  });
+
+  it("gives every chapter a known industry and at least three sections", () => {
+    for (const article of [...companyArticles(corpus.articles), ...industryArticles(corpus.articles)]) {
+      expect(COMPANY_INDUSTRIES.some((industry) => industry.slug === article.industry), article.title).toBe(true);
+      expect(chapterSections(article).length, article.title).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("takes the short company name from a slash-separated keyword", () => {

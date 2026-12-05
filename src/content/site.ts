@@ -41,7 +41,7 @@ export const SITE_KEYWORDS = [
   "心理学误判",
   "股东会",
   "演讲访谈",
-  "公司深读",
+  "公司问答录",
   "芒格评公司"
 ];
 
@@ -79,13 +79,13 @@ export const TOPICS: TopicDefinition[] = [
   {
     slug: "company-cases",
     title: "重点公司深读",
-    description: "把芒格在股东会、股东信和访谈里评价过的公司重新综合成可读的深读页。",
+    description: "按公司整理芒格在股东会、股东信、演讲和访谈里的问答与原文段落，保留提问、年份和出处。",
     keywords: ["喜诗糖果", "可口可乐", "好市多", "苹果", "微软", "富国银行", "比亚迪", "柯达"]
   },
   {
     slug: "industry-comparison",
     title: "行业与公司对照",
-    description: "按行业把公司放在一起比较：同一个生意，芒格为什么看好这一家、看空那一家。",
+    description: "按行业整理芒格对不同公司的问答与判断，把同一门生意里的公司放在一起对照，保留原文出处。",
     keywords: ["消费品与品牌", "零售与服务业", "金融与保险", "科技与互联网", "工业汽车与航空", "传媒与报业"]
   },
   {
@@ -108,7 +108,7 @@ export interface CompanyIndustryDefinition {
   description: string;
 }
 
-/** 公司深读栏目下的行业分组；文章 frontmatter 的 industry 必须取这里的 slug。 */
+/** 公司问答录栏目下的行业分组；文章 frontmatter 的 industry 必须取这里的 slug。 */
 export const COMPANY_INDUSTRIES: CompanyIndustryDefinition[] = [
   {
     slug: "consumer-brands",
@@ -146,14 +146,3 @@ export const COMPANY_INDUSTRIES: CompanyIndustryDefinition[] = [
     description: "蓝筹印花、西科金融与伯克希尔的资本配置机器。"
   }
 ];
-
-/** 行业页里对照、但没有单独深读页的公司，用于总表页的补充名单。 */
-export const COMPANY_INDUSTRY_MENTIONS: Record<string, string[]> = {
-  "consumer-brands": ["卡夫", "亨氏", "好时", "箭牌", "爱马仕"],
-  "retail-services": ["西尔斯", "山姆会员店", "奥乐齐", "亚马逊"],
-  "finance-insurance": ["房利美", "储贷机构"],
-  "tech-internet": ["IBM", "英特尔", "谷歌", "亚马逊", "台积电"],
-  "industrial-auto-aviation": ["通用汽车", "波音", "全美航空", "伯灵顿北方铁路"],
-  "media-newspapers": ["华盛顿邮报", "布法罗晚报", "纽约时报", "汤森路透", "里德·爱思唯尔"],
-  "berkshire-system": ["伯克希尔"]
-};

@@ -14,9 +14,12 @@ export interface KnowledgeArticle {
   keyword: string;
   aliases: string[];
   category: string;
+  type?: string;
+  volume?: string;
+  volumeOrder?: number;
+  chapterOrder?: number;
   order?: number;
   industry?: string;
-  verdict?: string;
   quoteCount: number;
   sources: string[];
   date?: string;
@@ -140,13 +143,19 @@ function readArticles(): KnowledgeArticle[] {
       keyword: parsed.data.keyword ?? path.parse(filePath).name.split("-")[0],
       aliases: Array.isArray(parsed.data.aliases) ? parsed.data.aliases : [],
       category: parsed.data.category ?? "未分类",
+      type: typeof parsed.data.type === "string" ? parsed.data.type : undefined,
+      volume: typeof parsed.data.volume === "string" ? parsed.data.volume : undefined,
+      volumeOrder: typeof parsed.data.volumeOrder === "number" ? parsed.data.volumeOrder : undefined,
+      chapterOrder: typeof parsed.data.chapterOrder === "number" ? parsed.data.chapterOrder : undefined,
       order: typeof parsed.data.order === "number" ? parsed.data.order : undefined,
       industry: typeof parsed.data.industry === "string" ? parsed.data.industry : undefined,
-      verdict: typeof parsed.data.verdict === "string" ? parsed.data.verdict : undefined,
       quoteCount: parsed.data.quote_count ?? 0,
       sources: parsed.data.sources ?? [],
       date: normalizeDate(parsed.data.date),
-      excerpt: extractExcerpt(parsed.body),
+      excerpt:
+        typeof parsed.data.description === "string" && parsed.data.description.trim()
+          ? parsed.data.description.trim()
+          : extractExcerpt(parsed.body),
       body: parsed.body,
       headings: extractHeadings(parsed.body)
     };

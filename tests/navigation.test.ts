@@ -138,7 +138,7 @@ describe("buildSidebarSections", () => {
 describe("buildOtherNavigation", () => {
   it("builds the secondary entries in display order", () => {
     expect(buildOtherNavigation().map(({ label, href }) => ({ label, href }))).toEqual([
-      { label: "公司深读", href: "/companies/" },
+      { label: "公司问答录", href: "/companies/" },
       { label: "思维格栅", href: "/thinking-grids/" },
       { label: "不可为清单", href: "/stop-doing/" },
       { label: "探索智慧", href: "/sources/seeking-wisdom-中文版/" },

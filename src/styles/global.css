@@ -716,123 +716,74 @@ input:focus-visible {
   font-weight: 900;
 }
 
-/* 公司深读总表 */
-.company-table-wrap {
-  overflow-x: auto;
+/* 公司问答录目录 */
+.volume-title {
+  margin: 0 0 18px;
+  color: var(--ink-strong);
+  font-size: var(--fs-section);
+  line-height: 1.3;
+}
+
+.volume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.volume-chapter {
+  padding: 20px 22px;
   background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: 9px;
 }
 
-.company-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-copy-small);
-  line-height: 1.6;
-}
-
-.company-table th,
-.company-table td {
-  padding: 14px 16px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-
-.company-table thead th {
-  color: var(--muted);
-  background: var(--paper);
-  font-size: var(--fs-xxs);
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.company-table tbody th {
-  width: 132px;
-  color: var(--ink-strong);
-  font-size: var(--fs-title);
-  white-space: nowrap;
-}
-
-.company-table tbody tr:last-child th,
-.company-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.company-table td:nth-child(2) {
-  color: var(--green-dark);
-  white-space: nowrap;
-}
-
-.company-table td:nth-child(3) {
-  min-width: 320px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.company-table-meta {
-  color: var(--muted);
-  font-size: var(--fs-meta);
-  white-space: nowrap;
-}
-
-.company-industry-link {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 18px;
-  padding: 16px 18px;
-  background: var(--green-soft);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-}
-
-.company-industry-link:hover {
-  border-color: var(--green);
-}
-
-.company-industry-link strong {
-  display: block;
+.volume-chapter-head h3 {
+  margin: 4px 0 8px;
   color: var(--ink-strong);
   font-size: var(--fs-title);
   line-height: 1.35;
 }
 
-.company-industry-link small {
-  display: block;
-  margin-top: 6px;
+.volume-chapter-copy {
+  margin: 0 0 10px;
   color: var(--muted);
   font-size: var(--fs-copy-small);
   font-weight: 700;
+  line-height: 1.65;
 }
 
-.company-industry-link-arrow {
-  flex: 0 0 auto;
+.volume-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.volume-toc > li {
   color: var(--green-dark);
-  font-weight: 900;
-}
-
-.company-mentions {
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: var(--fs-copy-small);
+  font-size: var(--fs-small);
   font-weight: 700;
 }
 
-@media (max-width: 720px) {
-  .company-table th,
-  .company-table td {
-    padding: 10px 12px;
-  }
+.volume-toc a {
+  color: var(--green-dark);
+}
 
-  .company-table tbody th {
-    width: auto;
-  }
+.volume-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 4px 0 0 14px;
+  margin: 0;
+  list-style: none;
+}
 
-  .company-table td:nth-child(3) {
-    min-width: 220px;
-  }
+.volume-toc ul a {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 700;
 }
 
 .reader-layout {

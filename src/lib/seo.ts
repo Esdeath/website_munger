@@ -402,7 +402,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     "",
     "## 主要入口",
     `- 首页: ${canonicalUrl("/")}`,
-    `- 公司深读: ${canonicalUrl("/companies/")}`,
+    `- 公司问答录: ${canonicalUrl("/companies/")}`,
     `- 不可为清单: ${canonicalUrl("/stop-doing/")}`,
     `- 芒格问答录: ${canonicalUrl("/books/munger-qa/")}`,
     `- 芒格书单: ${canonicalUrl("/book-list/")}`,

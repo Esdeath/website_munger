@@ -2,10 +2,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { loadSiteCorpus } from "../../lib/corpus";
 import {
-  buildCompanyGroups,
-  companyArticles,
-  companyName,
-  industryArticles
+  buildCompanyVolumes,
+  chapterSections,
+  companyIndustryTitle
 } from "../../lib/companies";
 import {
   buildBreadcrumbSchema,
@@ -14,130 +13,77 @@ import {
 } from "../../lib/seo";
 
 const { articles } = loadSiteCorpus();
-const groups = buildCompanyGroups(articles);
-const companies = companyArticles(articles);
-const industries = industryArticles(articles);
-const totalQuotes =
-  [...companies, ...industries].reduce((total, article) => total + article.quoteCount, 0);
+const volumes = buildCompanyVolumes(articles);
+const chapters = volumes.flatMap((volume) => volume.chapters);
 const description =
-  "把查理·芒格在股东会、股东信、演讲和访谈里评价过的公司，按行业重新综合：重点公司深读、行业与公司对照。";
+  "按公司和行业整理查理·芒格在股东会、股东信、演讲和访谈里的问答与原文段落，保留提问、年份和出处。";
 const structuredData = [
   buildCollectionPageSchema({
-    title: "公司深读",
+    title: "公司问答录",
     description,
     pathname: "/companies/",
-    itemUrls: [
-      ...companies.map((article) => canonicalUrl(`/articles/${article.slug}/`)),
-      ...industries.map((article) => canonicalUrl(`/articles/${article.slug}/`))
-    ]
+    itemUrls: chapters.map((article) => canonicalUrl(`/articles/${article.slug}/`))
   }),
   buildBreadcrumbSchema([
     { name: "首页", pathname: "/" },
-    { name: "公司深读", pathname: "/companies/" }
+    { name: "公司问答录", pathname: "/companies/" }
   ])
 ];
 ---
 
-<BaseLayout title="公司深读" description={description} structuredData={structuredData}>
+<BaseLayout title="公司问答录" description={description} structuredData={structuredData}>
   <section class="page company-hub">
-    <p class="eyebrow">公司深读</p>
+    <p class="eyebrow">公司问答录</p>
     <h1 class="hero-title">芒格怎么评这些公司。</h1>
     <p class="hero-copy">
-      从股东会、股东信、演讲和访谈里，把芒格对同一家公司的评价按年代拼起来；再按行业把公司放在一起，
-      看他为什么看好这一家、看空那一家。每一篇都保留逐字引文和原文出处。
+      按公司和行业整理芒格在股东会、股东信、演讲、访谈里的问答与原文段落。
+      编者只做归类和分节，保留提问、年份和出处。
     </p>
     <p class="section-copy">
-      目前收录 {companies.length} 家公司深读、{industries.length} 个行业对照，共 {totalQuotes} 条逐字引文。
+      第五卷 {volumes[0]?.chapters.length ?? 0} 家公司，第六卷 {volumes[1]?.chapters.length ?? 0} 个行业。
     </p>
 
-    <nav class="anchor-toc" aria-label="行业目录">
+    <nav class="anchor-toc" aria-label="卷目录">
       <ul>
-        {groups.map((group) => (
-          <li><a href={`#${group.industry.slug}`}>{group.industry.title}</a></li>
+        {volumes.map((volume, index) => (
+          <li><a href={`#volume-${index + 1}`}>{volume.title}</a></li>
         ))}
       </ul>
     </nav>
 
-    <section class="archive-section" id="overview">
-      <p class="section-kicker">总表 · {companies.length} 家公司</p>
-      <p class="section-copy">先看一句话判断，再进入深读页核对上下文。</p>
-      <div class="company-table-wrap">
-        <table class="company-table">
-          <thead>
-            <tr>
-              <th scope="col">公司</th>
-              <th scope="col">行业</th>
-              <th scope="col">芒格的判断</th>
-              <th scope="col">引文</th>
-            </tr>
-          </thead>
-          <tbody>
-            {groups.flatMap((group) =>
-              group.companies.map((article) => (
-                <tr>
-                  <th scope="row"><a href={`/articles/${article.slug}/`}>{companyName(article)}</a></th>
-                  <td>{group.industry.title}</td>
-                  <td>{article.verdict ?? article.excerpt}</td>
-                  <td class="company-table-meta">{article.quoteCount} 处 / {article.sources.length} 源</td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    {groups.map((group) => (
-      <section class="archive-section" id={group.industry.slug}>
-        <p class="section-kicker">{group.industry.title} · {group.companies.length} 家深读</p>
-        <p class="section-copy">{group.industry.description}</p>
-
-        {group.industryArticle && (
-          <a class="company-industry-link" href={`/articles/${group.industryArticle.slug}/`}>
-            <span>
-              <strong>行业与公司对照：{group.industryArticle.title}</strong>
-              <small>{group.industryArticle.verdict ?? group.industryArticle.excerpt}</small>
-            </span>
-            <span class="company-industry-link-arrow" aria-hidden="true">→</span>
-          </a>
-        )}
-
-        {group.companies.length > 0 && (
-          <div class="grid">
-            {group.companies.map((article) => (
-              <article class="card">
-                <p class="meta">{group.industry.title}</p>
-                <h3><a href={`/articles/${article.slug}/`}>{article.title}</a></h3>
-                <p>{article.verdict ?? article.excerpt}</p>
-                <p class="meta">{article.quoteCount} 处引用 / {article.sources.length} 个来源</p>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {group.mentions.length > 0 && (
-          <p class="company-mentions">
-            行业页里还会对照：{group.mentions.join("、")}。
-          </p>
-        )}
-      </section>
-    ))}
-
-    {industries.length > 0 && (
-      <section class="archive-section" id="industry-articles">
-        <p class="section-kicker">行业与公司对照 · {industries.length} 篇</p>
-        <p class="section-copy">同一个行业里，把芒格夸过的和骂过的公司放在一起看。</p>
-        <div class="grid">
-          {industries.map((article) => (
-            <article class="card">
-              <p class="meta">{article.keyword}</p>
-              <h3><a href={`/articles/${article.slug}/`}>{article.title}</a></h3>
-              <p>{article.verdict ?? article.excerpt}</p>
-              <p class="meta">{article.quoteCount} 处引用 / {article.sources.length} 个来源</p>
+    {volumes.map((volume, volumeIndex) => (
+      <section class="archive-section" id={`volume-${volumeIndex + 1}`}>
+        <h2 class="volume-title">{volume.title}</h2>
+        <div class="volume-list">
+          {volume.chapters.map((chapter, chapterIndex) => (
+            <article class="volume-chapter">
+              <header class="volume-chapter-head">
+                <p class="meta">
+                  第{chapterIndex + 1}章
+                  {chapter.industry && ` · ${companyIndustryTitle(chapter.industry)}`}
+                  {chapter.quoteCount > 0 && ` · ${chapter.quoteCount} 条问答`}
+                </p>
+                <h3><a href={`/articles/${chapter.slug}/`}>{chapter.title}</a></h3>
+                <p class="volume-chapter-copy">{chapter.excerpt}</p>
+              </header>
+              <ul class="volume-toc">
+                {chapterSections(chapter).map((section) => (
+                  <li>
+                    <a href={`/articles/${chapter.slug}/#${section.slug}`}>{section.title}</a>
+                    {section.children.length > 0 && (
+                      <ul>
+                        {section.children.map((child) => (
+                          <li><a href={`/articles/${chapter.slug}/#${child.slug}`}>{child.title}</a></li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
       </section>
-    )}
+    ))}
   </section>
 </BaseLayout>
