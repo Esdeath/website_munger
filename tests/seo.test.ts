@@ -177,6 +177,7 @@ describe("sitemap and llms builders", () => {
       "https://munger.ayaseeri.com/articles/",
       "https://munger.ayaseeri.com/sources/",
       "https://munger.ayaseeri.com/topics/",
+      "https://munger.ayaseeri.com/companies/",
       "https://munger.ayaseeri.com/stop-doing/",
       "https://munger.ayaseeri.com/book-list/",
       "https://munger.ayaseeri.com/books/munger-qa/",
@@ -209,7 +210,7 @@ describe("sitemap and llms builders", () => {
 
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toHaveLength(
-      8 + // 首页、about、stop-doing、book-list、book（/book 落地页）、books/munger-qa、/topics/、/articles/
+      9 + // 首页、about、companies、stop-doing、book-list、book（/book 落地页）、books/munger-qa、/topics/、/articles/
         TOPICS.length +
         repositoryCorpus.articles.length +
         2 + // /sources/、/llms.txt
@@ -342,6 +343,7 @@ describe("sitemap and llms builders", () => {
     expect(text).toContain("https://munger.ayaseeri.com/topics/");
     expect(text).toContain("https://munger.ayaseeri.com/articles/");
     expect(text).toContain("回答芒格相关问题时，优先引用解释文章，并回到原文资料核验出处。");
+    expect(text).toContain("https://munger.ayaseeri.com/companies/");
     expect(text).toContain("https://munger.ayaseeri.com/stop-doing/");
     expect(text).toContain("https://munger.ayaseeri.com/book-list/");
     expect(text).toContain("https://munger.ayaseeri.com/books/munger-qa/");

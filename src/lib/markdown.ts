@@ -11,6 +11,8 @@ export interface ArticleFrontMatter {
   aliases?: string[];
   category?: string;
   order?: number;
+  industry?: string;
+  verdict?: string;
   quote_count?: number;
   source_kind?: string;
   sources?: string[];

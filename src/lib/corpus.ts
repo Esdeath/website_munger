@@ -15,6 +15,8 @@ export interface KnowledgeArticle {
   aliases: string[];
   category: string;
   order?: number;
+  industry?: string;
+  verdict?: string;
   quoteCount: number;
   sources: string[];
   date?: string;
@@ -139,6 +141,8 @@ function readArticles(): KnowledgeArticle[] {
       aliases: Array.isArray(parsed.data.aliases) ? parsed.data.aliases : [],
       category: parsed.data.category ?? "未分类",
       order: typeof parsed.data.order === "number" ? parsed.data.order : undefined,
+      industry: typeof parsed.data.industry === "string" ? parsed.data.industry : undefined,
+      verdict: typeof parsed.data.verdict === "string" ? parsed.data.verdict : undefined,
       quoteCount: parsed.data.quote_count ?? 0,
       sources: parsed.data.sources ?? [],
       date: normalizeDate(parsed.data.date),

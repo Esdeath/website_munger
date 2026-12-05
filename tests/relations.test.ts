@@ -9,6 +9,7 @@ import {
   mentionedArticlesForSource,
   relatedArticles,
   sameYearSources,
+  sourceLabelMatchesTitle,
   sourcesForArticle
 } from "../src/lib/relations";
 
@@ -85,7 +86,8 @@ describe("articlesForTopic", () => {
       "人性偏误",
       "品格处世",
       "常引用人物",
-      "公司案例",
+      "重点公司深读",
+      "行业与公司对照",
       "学科体系",
       "宏观警示"
     ]);
@@ -160,7 +162,7 @@ describe("articlesForTopic", () => {
       title: "可口可乐:定价权的复利机器",
       keyword: "可口可乐",
       aliases: [],
-      category: "公司案例",
+      category: "重点公司深读",
       quoteCount: 22,
       sources: [],
       excerpt: "",
@@ -171,6 +173,15 @@ describe("articlesForTopic", () => {
     const business = TOPICS.find((item) => item.slug === "company-cases")!;
     expect(articlesForTopic([coke], investment)).toEqual([]);
     expect(articlesForTopic([coke], business).map((article) => article.keyword)).toEqual(["可口可乐"]);
+  });
+});
+
+describe("sourceLabelMatchesTitle", () => {
+  it("ignores bracket, dash and colon variants in citation labels", () => {
+    expect(sourceLabelMatchesTitle("2018年〈红周刊〉独家对话", "查理芒格：2018年《红周刊》独家对话")).toBe(true);
+    expect(sourceLabelMatchesTitle("2023年〈与查理·芒格的对话〉", "查理芒格：2023年《与查理·芒格的对话》")).toBe(true);
+    expect(sourceLabelMatchesTitle("2019年华尔街日报6小时专访", "查理芒格：2019年 华尔街日报6小时专访")).toBe(true);
+    expect(sourceLabelMatchesTitle("2023年Acquired首次长篇播客采访", "查理芒格：2023年《Acquired》首次长篇播客采访")).toBe(true);
   });
 });
 
@@ -369,5 +380,33 @@ describe("sameYearSources", () => {
 describe("relatedArticles", () => {
   it("returns same-category articles before unrelated articles", () => {
     expect(relatedArticles(articles[0], articles).map((article) => article.keyword)).toEqual(["护城河"]);
+  });
+
+  it("puts same-industry deep reads first", () => {
+    const company = (keyword: string, industry: string, order: number) => ({
+      slug: keyword,
+      filePath: `articles/${keyword}.md`,
+      title: keyword,
+      keyword,
+      aliases: [],
+      category: "重点公司深读",
+      industry,
+      order,
+      quoteCount: 12,
+      sources: [],
+      excerpt: "",
+      body: "",
+      headings: []
+    }) satisfies KnowledgeArticle;
+    const apple = company("苹果", "tech-internet", 1);
+    const microsoft = company("微软", "tech-internet", 2);
+    const costco = company("好市多", "retail-services", 1);
+    const coke = company("可口可乐", "consumer-brands", 1);
+
+    expect(relatedArticles(apple, [apple, microsoft, costco, coke]).map((item) => item.keyword)).toEqual([
+      "微软",
+      "好市多",
+      "可口可乐"
+    ]);
   });
 });

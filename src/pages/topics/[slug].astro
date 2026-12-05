@@ -40,6 +40,9 @@ const structuredData = [
     <p class="eyebrow">主题</p>
     <h1 class="hero-title">{topic.title}</h1>
     <p class="hero-copy">{topic.description}</p>
+    {(topic.slug === "company-cases" || topic.slug === "industry-comparison") && (
+      <p class="section-copy"><a href="/companies/">打开公司深读总表，按行业看全部公司 →</a></p>
+    )}
 
     <div class="split">
       <section>

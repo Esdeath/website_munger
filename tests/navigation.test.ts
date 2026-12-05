@@ -138,6 +138,7 @@ describe("buildSidebarSections", () => {
 describe("buildOtherNavigation", () => {
   it("builds the secondary entries in display order", () => {
     expect(buildOtherNavigation().map(({ label, href }) => ({ label, href }))).toEqual([
+      { label: "公司深读", href: "/companies/" },
       { label: "思维格栅", href: "/thinking-grids/" },
       { label: "不可为清单", href: "/stop-doing/" },
       { label: "探索智慧", href: "/sources/seeking-wisdom-中文版/" },
@@ -147,10 +148,11 @@ describe("buildOtherNavigation", () => {
   });
 
   it("marks descendant readers and exact standalone pages active", () => {
-    expect(buildOtherNavigation("/thinking-grids/能力圈/")[0].active).toBe(true);
-    expect(buildOtherNavigation("/stop-doing")[1].active).toBe(true);
-    expect(buildOtherNavigation("/books/munger-qa/reader")[3].active).toBe(true);
-    expect(buildOtherNavigation("/book-list/extra")[4].active).toBe(false);
+    expect(buildOtherNavigation("/companies/")[0].active).toBe(true);
+    expect(buildOtherNavigation("/thinking-grids/能力圈/")[1].active).toBe(true);
+    expect(buildOtherNavigation("/stop-doing")[2].active).toBe(true);
+    expect(buildOtherNavigation("/books/munger-qa/reader")[4].active).toBe(true);
+    expect(buildOtherNavigation("/book-list/extra")[5].active).toBe(false);
   });
 });
 

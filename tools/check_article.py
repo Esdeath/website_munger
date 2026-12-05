@@ -113,7 +113,7 @@ def main(path, check_dup=False):
         real_quotes += 1
         if not cite.strip():
             uncited += 1
-        frags = [normalize(p) for p in re.split(r'……|\.\.\.|…', qtext)]
+        frags = [normalize(p).rstrip('。，；、,.;') for p in re.split(r'……|\.\.\.|…', qtext)]
         for frag in frags:
             if len(frag) >= QUOTE_MINLEN and frag not in corpus:
                 unverified.append((qtext[:40], frag[:40]))

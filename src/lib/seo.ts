@@ -286,6 +286,7 @@ export function buildSitemapEntries(input: SitemapInput): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     { url: canonicalUrl("/"), lastmod: latest },
     { url: canonicalUrl("/about/"), lastmod: latest },
+    { url: canonicalUrl("/companies/"), lastmod: latest },
     { url: canonicalUrl("/stop-doing/"), lastmod: latest },
     { url: canonicalUrl("/book-list/"), lastmod: latest },
     { url: canonicalUrl("/book/"), lastmod: latest },
@@ -401,6 +402,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     "",
     "## 主要入口",
     `- 首页: ${canonicalUrl("/")}`,
+    `- 公司深读: ${canonicalUrl("/companies/")}`,
     `- 不可为清单: ${canonicalUrl("/stop-doing/")}`,
     `- 芒格问答录: ${canonicalUrl("/books/munger-qa/")}`,
     `- 芒格书单: ${canonicalUrl("/book-list/")}`,

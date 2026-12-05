@@ -2,9 +2,18 @@ import type { TopicDefinition } from "../content/site";
 import type { KnowledgeArticle, OriginalSource } from "./corpus";
 import type { KeywordLink } from "./render";
 
+/** 引文标题与原文标题常有书名号、破折号、冒号写法差异，比对时统一去掉。 */
+function normalizeSourceLabel(value: string): string {
+  return value
+    .replace(/\s+/g, "")
+    .replace(/[《》〈〉「」『』]/g, "")
+    .replace(/[—–-]/g, "")
+    .replace(/[：:]/g, "");
+}
+
 export function sourceLabelMatchesTitle(label: string, title: string): boolean {
-  const normalizedLabel = label.replace(/\s+/g, "");
-  const normalizedTitle = title.replace(/\s+/g, "");
+  const normalizedLabel = normalizeSourceLabel(label);
+  const normalizedTitle = normalizeSourceLabel(title);
   const labelWithoutYear = normalizedLabel.replace(/[（(](19|20)\d{2}[）)]/g, "");
   return normalizedTitle.includes(labelWithoutYear) || labelWithoutYear.includes(normalizedTitle);
 }
@@ -110,8 +119,17 @@ export function sameYearSources(
 }
 
 export function relatedArticles(article: KnowledgeArticle, articles: KnowledgeArticle[], limit = 4): KnowledgeArticle[] {
-  return articles
-    .filter((candidate) => candidate.slug !== article.slug && candidate.category === article.category)
-    .sort(compareArticlesForDisplay)
-    .slice(0, limit);
+  const pool = articles.filter(
+    (candidate) => candidate.slug !== article.slug && candidate.category === article.category
+  );
+  if (!article.industry) {
+    return pool.sort(compareArticlesForDisplay).slice(0, limit);
+  }
+  const sameIndustry = pool
+    .filter((candidate) => candidate.industry === article.industry)
+    .sort(compareArticlesForDisplay);
+  const rest = pool
+    .filter((candidate) => candidate.industry !== article.industry)
+    .sort(compareArticlesForDisplay);
+  return [...sameIndustry, ...rest].slice(0, limit);
 }

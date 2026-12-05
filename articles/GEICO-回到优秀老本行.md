@@ -1,7 +1,10 @@
 ---
 title: GEICO:回到优秀老本行
 keyword: GEICO / 政府雇员保险
-category: 公司案例
+category: 重点公司深读
+industry: finance-insurance
+order: 1
+verdict: "好生意也会做傻事；GEICO 的教训是砍掉附加业务，回到保险主业。"
 quote_count: 14
 sources:
   - 查理芒格:1994年南加州大学马歇尔商学院演讲(1994)

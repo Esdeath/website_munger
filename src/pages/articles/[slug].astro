@@ -1,6 +1,7 @@
 ---
 import ArticleShare from "../../components/ArticleShare.astro";
 import ReaderPage from "../../components/ReaderPage.astro";
+import { companyIndustryTitle } from "../../lib/companies";
 import { loadSiteCorpus } from "../../lib/corpus";
 import { renderMarkdownToHtml } from "../../lib/render";
 import { keywordLinksForArticles, relatedArticles, sourcesForArticle } from "../../lib/relations";
@@ -64,7 +65,17 @@ const structuredData = [
       <h2>文章信息</h2>
       <p>{article.category} · {article.quoteCount} 处引用</p>
       <p>{article.sources.length} 个原文来源</p>
+      {article.industry && (
+        <p>行业：<a href={`/companies/#${article.industry}`}>{companyIndustryTitle(article.industry)}</a></p>
+      )}
     </section>
+
+    {article.verdict && (
+      <section class="info-panel">
+        <h2>一句话判断</h2>
+        <p>{article.verdict}</p>
+      </section>
+    )}
 
     <section class="info-panel">
       <h2>本篇目录（{article.headings.length}）</h2>

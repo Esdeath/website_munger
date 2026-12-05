@@ -40,7 +40,9 @@ export const SITE_KEYWORDS = [
   "多元思维模型",
   "心理学误判",
   "股东会",
-  "演讲访谈"
+  "演讲访谈",
+  "公司深读",
+  "芒格评公司"
 ];
 
 export const TOPICS: TopicDefinition[] = [
@@ -76,9 +78,15 @@ export const TOPICS: TopicDefinition[] = [
   },
   {
     slug: "company-cases",
-    title: "公司案例",
-    description: "把公司作为理解芒格思想的案例载体。",
-    keywords: ["喜诗糖果", "可口可乐", "比亚迪", "GEICO", "蓝筹印花", "西科金融", "每日期刊", "好市多"]
+    title: "重点公司深读",
+    description: "把芒格在股东会、股东信和访谈里评价过的公司重新综合成可读的深读页。",
+    keywords: ["喜诗糖果", "可口可乐", "好市多", "苹果", "微软", "富国银行", "比亚迪", "柯达"]
+  },
+  {
+    slug: "industry-comparison",
+    title: "行业与公司对照",
+    description: "按行业把公司放在一起比较：同一个生意，芒格为什么看好这一家、看空那一家。",
+    keywords: ["消费品与品牌", "零售与服务业", "金融与保险", "科技与互联网", "工业汽车与航空", "传媒与报业"]
   },
   {
     slug: "disciplines",
@@ -93,3 +101,59 @@ export const TOPICS: TopicDefinition[] = [
     keywords: ["通货膨胀", "利率", "泡沫", "金融危机", "衍生品", "杠杆", "监管", "投机", "赌博"]
   }
 ];
+
+export interface CompanyIndustryDefinition {
+  slug: string;
+  title: string;
+  description: string;
+}
+
+/** 公司深读栏目下的行业分组；文章 frontmatter 的 industry 必须取这里的 slug。 */
+export const COMPANY_INDUSTRIES: CompanyIndustryDefinition[] = [
+  {
+    slug: "consumer-brands",
+    title: "消费品与品牌",
+    description: "定价权、品牌记忆和重复消费。"
+  },
+  {
+    slug: "retail-services",
+    title: "零售与服务业",
+    description: "成本、规模、周转和顾客信任。"
+  },
+  {
+    slug: "finance-insurance",
+    title: "金融与保险",
+    description: "杠杆、信任、准备金和激励机制。"
+  },
+  {
+    slug: "tech-internet",
+    title: "科技与互联网",
+    description: "变化越快，护城河越难维持。"
+  },
+  {
+    slug: "industrial-auto-aviation",
+    title: "工业、汽车与航空",
+    description: "资本密集行业的诅咒与例外。"
+  },
+  {
+    slug: "media-newspapers",
+    title: "传媒与报业",
+    description: "技术冲垮旧护城河之后。"
+  },
+  {
+    slug: "berkshire-system",
+    title: "伯克希尔体系",
+    description: "蓝筹印花、西科金融与伯克希尔的资本配置机器。"
+  }
+];
+
+/** 行业页里对照、但没有单独深读页的公司，用于总表页的补充名单。 */
+export const COMPANY_INDUSTRY_MENTIONS: Record<string, string[]> = {
+  "consumer-brands": ["卡夫", "亨氏", "好时", "箭牌", "爱马仕"],
+  "retail-services": ["西尔斯", "山姆会员店", "奥乐齐", "亚马逊"],
+  "finance-insurance": ["房利美", "储贷机构"],
+  "tech-internet": ["IBM", "英特尔", "谷歌", "亚马逊", "台积电"],
+  "industrial-auto-aviation": ["通用汽车", "波音", "全美航空", "伯灵顿北方铁路"],
+  "media-newspapers": ["华盛顿邮报", "布法罗晚报", "纽约时报", "汤森路透", "里德·爱思唯尔"],
+  "berkshire-system": ["伯克希尔"]
+};

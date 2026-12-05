@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { TOPICS } from "../content/site";
+import { companyArticles, industryArticles } from "../lib/companies";
 import { loadSiteCorpus } from "../lib/corpus";
 import { buildArchiveCards } from "../lib/navigation";
 import { buildCollectionPageSchema, buildWebsiteSchema, canonicalUrl } from "../lib/seo";
@@ -8,6 +9,8 @@ import { SOURCE_DEFINITIONS } from "../lib/source-types";
 
 const { articles, sources } = loadSiteCorpus();
 const archiveCards = buildArchiveCards(TOPICS, articles);
+const companies = companyArticles(articles);
+const industries = industryArticles(articles);
 const originalCards = SOURCE_DEFINITIONS.map((definition) => ({
   mark: definition.mark,
   title: definition.label,
@@ -41,12 +44,6 @@ const structuredData = [
       <h1>芒格总纲</h1>
       <div class="hero-rule hero-rule-bottom" aria-hidden="true"></div>
       <p class="hero-laws">如果我知道我会死在哪里，我就永远不去那里</p>
-      <a class="source-card author-card" href="https://xueqiu.com/u/lovelive" target="_blank" rel="noopener noreferrer">
-        <span>
-          <strong>作者:寻长坡以滚雪球</strong>
-        </span>
-        <span class="card-arrow">›</span>
-      </a>
       <div class="source-card wechat-card">
         <div class="wechat-card-main">
           <a class="wechat-qr-item" href="/book/?src=home" title="查看价投书房详情" data-entry="home-card">
@@ -85,6 +82,21 @@ const structuredData = [
             <span class="archive-count">{card.count} 篇</span>
           </a>
         ))}
+      </div>
+    </section>
+
+    <section class="archive-section">
+      <p class="section-kicker">公司 · {companies.length} 家深读 / {industries.length} 篇行业对照</p>
+      <p class="section-copy">从原文里把芒格对同一家公司的评价按年代拼起来，再按行业把公司放在一起对照。</p>
+      <div class="archive-grid">
+        <a class="archive-card" href="/companies/">
+          <span class="archive-mark">公</span>
+          <span class="archive-card-body">
+            <strong>公司深读</strong>
+            <small>一张总表看芒格的判断，再进入公司深读或行业对照</small>
+          </span>
+          <span class="archive-count">{companies.length} 家公司</span>
+        </a>
       </div>
     </section>
 
