@@ -1,0 +1,80 @@
+---
+// /search：整页检索。侧边栏小浮层之外，给 404 页面和想细看结果的人一个正式入口。
+//
+// 和侧边栏共用同一个索引分片与同一套检索逻辑（src/lib/search-ui.ts），
+// 所以两条入口的结果、排序、高亮完全一致。
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadSiteCorpus } from "../../lib/corpus";
+import { searchIndexDocCount, searchIndexPartRoutes } from "../../lib/search-index";
+
+const corpus = loadSiteCorpus();
+const parts = searchIndexPartRoutes(corpus);
+const total = searchIndexDocCount(corpus);
+
+// 空状态下给几个常见检索词，点一下直接搜
+const suggestions = ["护城河", "能力圈", "复利", "误判心理学", "可口可乐", "比亚迪", "喜诗糖果", "长期持有"];
+const resultsId = "search-page-results";
+---
+
+<BaseLayout
+  title="搜索"
+  description="按标题、小节和全文检索查理·芒格知识库的全部专题文章与原始资料。"
+  noindex
+>
+  <section
+    class="page search-page"
+    data-page-search
+    data-search-parts={JSON.stringify(parts)}
+    data-search-total={total}
+  >
+    <p class="eyebrow">检索</p>
+    <h1 class="hero-title">搜索。</h1>
+    <p class="hero-copy">标题、小节和全文都能搜，覆盖 {total} 篇专题文章与原始资料。</p>
+
+    <div class="search-page-box">
+      <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+        <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <input
+        class="search-page-input"
+        type="search"
+        placeholder="输入关键词，比如「护城河」「复利」"
+        aria-label="搜索全站内容（标题、小节和全文）"
+        aria-controls={resultsId}
+        autocomplete="off"
+        spellcheck="false"
+        data-page-search-input
+      />
+      <button class="search-page-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden data-page-search-clear>
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="search-page-status" role="status" aria-live="polite">
+      <span data-page-search-status></span>
+      <button class="search-retry" type="button" hidden data-page-search-retry>重试</button>
+    </p>
+
+    <div class="search-page-suggestions" data-page-search-suggestions>
+      {suggestions.map((keyword) => (
+        <button type="button" data-search-suggestion={keyword}>{keyword}</button>
+      ))}
+    </div>
+
+    <ol class="search-page-results" id={resultsId} data-page-search-results hidden></ol>
+
+    <button class="search-page-more" type="button" hidden data-page-search-more>显示更多结果</button>
+  </section>
+
+  <script>
+    import { mountSearchPage } from "../../lib/search-ui";
+
+    const root = document.querySelector<HTMLElement>("[data-page-search]");
+    if (root) {
+      mountSearchPage(root);
+    }
+  </script>
+</BaseLayout>

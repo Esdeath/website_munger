@@ -1,12 +1,15 @@
 ---
 import "../styles/ink.css";
 import "../styles/global.css";
+import "../styles/search.css";
 import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NETWORK, SITE_TITLE } from "../content/site";
 import { loadSiteCorpus } from "../lib/corpus";
 import { buildOtherNavigation, buildSidebarSections } from "../lib/navigation";
+import { searchIndexDocCount, searchIndexPartRoutes } from "../lib/search-index";
 import { OG_IMAGE_URL, buildOrganizationSchema, buildWebsiteSchema, canonicalUrl } from "../lib/seo";
 import ThemePicker from "../components/ThemePicker.astro";
 import FontSizePicker from "../components/FontSizePicker.astro";
+import SearchBox from "../components/SearchBox.astro";
 import WeChatCta from "../components/WeChatCta.astro";
 import JoinModal from "../components/JoinModal.astro";
 import {
@@ -49,6 +52,9 @@ const currentPath = decodeURIComponent(Astro.url.pathname);
 const sidebarSections = buildSidebarSections(siteCorpus.articles, siteCorpus.sources, currentPath);
 const otherNavigation = buildOtherNavigation(currentPath);
 const otherGroupOpen = otherNavigation.some((item) => item.active);
+// 搜索索引只在浏览器第一次输入时按这些分片懒加载（见 src/lib/search-index.ts）
+const searchParts = searchIndexPartRoutes(siteCorpus);
+const searchTotal = searchIndexDocCount(siteCorpus);
 ---
 
 <!doctype html>
@@ -164,13 +170,25 @@ const otherGroupOpen = otherNavigation.some((item) => item.active);
       <label class="drawer-scrim nav-drawer-scrim" for="nav-drawer-state" aria-hidden="true"></label>
 
       <header class="mobile-topbar" aria-label="移动端导航栏">
-        <label class="topbar-button nav-drawer-toggle" for="nav-drawer-state" aria-label="打开导航">导航</label>
+        <label class="topbar-icon-button nav-drawer-toggle" for="nav-drawer-state" aria-label="打开导航">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5h14M3 10h10M3 15h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </label>
         <a class="mobile-topbar-brand" href="/">{SITE_TITLE}</a>
-        {shell === "reader" ? (
-          <label class="topbar-button reader-drawer-toggle" for="reader-drawer-state" aria-label="打开信息">信息</label>
-        ) : (
-          <span class="topbar-spacer" aria-hidden="true"></span>
-        )}
+        <div class="topbar-tools">
+          {shell === "reader" && (
+            <label class="topbar-button reader-drawer-toggle" for="reader-drawer-state" aria-label="打开信息">信息</label>
+          )}
+          <FontSizePicker />
+          <ThemePicker />
+          <a class="topbar-icon-button topbar-search" href="/search" aria-label="搜索">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.4" stroke="currentColor" stroke-width="1.6" />
+              <path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </a>
+        </div>
       </header>
 
       <aside class="archive-sidebar" aria-label="知识库导航">
@@ -191,10 +209,7 @@ const otherGroupOpen = otherNavigation.some((item) => item.active);
             >{site.label}</a>
           ))}
         </nav>
-        <label class="search-box">
-          <span class="sr-only">搜索</span>
-          <input type="search" placeholder="搜索关键词、文章..." />
-        </label>
+        <SearchBox parts={searchParts} total={searchTotal} />
 
         <nav class="sidebar-nav">
           {sidebarSections.map((section) => (

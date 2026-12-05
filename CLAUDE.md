@@ -62,6 +62,20 @@ The article, original-source, and thinking-grid detail routes share `src/compone
 
 `src/lib/seo.ts` builds JSON-LD structured data, canonical URLs, and the `llms.txt` contents. `BaseLayout.astro` wires meta tags, OpenGraph, structured data, the sidebar (`src/lib/navigation.ts`), and an inline Baidu analytics snippet. Layout has two shells: `archive` (listing pages) and `reader` (article pages).
 
+### Site search (client-side full text)
+
+The sidebar search box and the `/search` page share one build-time index. `src/lib/search-index.ts`
+flattens the Markdown corpus (`articles/`, `shareholders/`, `speech/`, `li-lu/`) into plain text plus
+section anchors — ids come from `textToSlug`, so a hit lands on the same `#anchor` the rendered page
+uses. `src/pages/search-index/[part].json.ts` emits sharded JSON (`/search-index/<kind>-<n>.json`);
+`src/lib/search-parts.ts` picks the shard names from content size, and both the build route and
+`BaseLayout` call it so the client always gets the matching shard list. The browser downloads shards
+only on first focus/input (`src/lib/search-client.ts`), ranks hits in `src/lib/search.ts` (same
+algorithm as website_duan: title > metadata > section heading > body) and renders either the dropdown
+(`src/components/SearchBox.astro`, styled by `src/styles/search.css`) or the `/search` page
+(`src/pages/search/index.astro`, `noindex`, supports `?q=`). Tests: `tests/search.test.ts`,
+`tests/search-index.test.ts`.
+
 ### Tests
 
 Vitest, `node` environment, globals enabled, files in `tests/**/*.test.ts`. Tests are pure-function unit tests over the `src/lib/*` modules (corpus parsing, slug, navigation, relations, markdown, seo) plus CSS/layout assertions (`responsive-css`, `layout-analytics`, `favicon`). Adding a content feature usually means: extend a `src/lib` function + add a test there.
@@ -86,3 +100,12 @@ The established workflow generates essays as parallel writer agents (one per key
 ## Shared typography (ink.css)
 
 `src/styles/ink.css` is a **copy** of `website_duan/app/assets/css/ink.css` — the font stacks (`--reading` = LXGW WenKai for article bodies, `--sans` for UI, `--serif` for heroes), reading sizes, measure and sidebar widths shared by all three ayaseeri.com sites. Edit it in website_duan and run `website_duan/scripts/sync-ink.sh`; don't edit the copy here. Colors stay in `global.css`. The WenKai file `public/fonts/lxgw-wenkai-tc-subset.woff2` is subset to this site's characters — regenerate with `uv run --with fonttools --with brotli scripts/build-font-subset.py` (source TTF goes in the gitignored `.fontsrc/`) after adding content with new characters.
+
+## 公司深读栏目
+
+`articles/` 里有两个面向公司的分类，都由 `/companies/` 总表页聚合：
+
+- `category: 重点公司深读`：一家公司一篇，按年代综合芒格在股东会、股东信、演讲和访谈里的评价。frontmatter 另有 `industry`（必须是 `src/content/site.ts` 里 `COMPANY_INDUSTRIES` 的 slug）、`order`、`verdict`（总表用的一句话判断）。
+- `category: 行业与公司对照`：一个行业一篇，第二节放公司对照表，再用逐字引文解释。同样需要 `industry` 和 `verdict`。
+
+`src/lib/companies.ts` 负责按行业分组、配对行业文章；`tests/companies.test.ts` 校验每篇都有合法 `industry`、`verdict` 和至少 4 个可解析来源。公司篇/行业篇用 `python3 tools/check_company_article.py "articles/<file>.md"` 额外核对引文是否真的在标注的那一篇原文里（`check_article.py` 只查整站语料，不查具体来源）。

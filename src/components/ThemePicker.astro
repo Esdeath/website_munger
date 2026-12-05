@@ -2,7 +2,8 @@
 import { THEMES, themeMeta } from "../lib/theme";
 
 const options = THEMES.map((value) => ({ value, ...themeMeta[value] }));
-const menuId = "theme-menu";
+// 顶栏和侧栏各放一个实例，id 必须唯一，否则 aria-controls 指错面板。
+const menuId = `theme-menu-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class="theme-picker" data-theme-picker>
